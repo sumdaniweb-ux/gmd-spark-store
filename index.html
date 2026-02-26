@@ -45,11 +45,9 @@
         .app-desc { color: #888; font-size: 11px; }
         .download-btn { background: linear-gradient(135deg, #FF8C00, #FFD700); color: #000; border: none; padding: 8px 20px; border-radius: 20px; font-weight: 800; cursor: pointer; animation: downloadPulse 2s infinite; }
         @keyframes downloadPulse { 0%,100%{opacity:1;} 50%{opacity:0.8;} }
-        /* نیا گوگل سائن ان سیکشن - صرف یہ نیا ہے */
         .google-signin-section { background: #0a0a0a; margin: 10px 16px; padding: 12px; border-radius: 12px; border: 2px solid #FF8C00; display: flex; align-items: center; gap: 10px; animation: googlePulse 3s infinite; }
         @keyframes googlePulse { 0%,100%{border-color:#FF8C00;} 50%{border-color:#4285F4;} }
-        .google-btn { background: white; border: none; border-radius: 20px; padding: 8px 16px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; color: #444; transition: 0.3s; }
-        .google-btn:hover { transform: scale(1.02); box-shadow: 0 0 15px #4285F4; }
+        .google-btn { background: white; border: none; border-radius: 20px; padding: 8px 16px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; color: #444; transition: 0.3s; }        .google-btn:hover { transform: scale(1.02); box-shadow: 0 0 15px #4285F4; }
         .google-btn img { width: 20px; height: 20px; }
         .user-info { color: #fff; font-size: 12px; flex: 1; text-align: center; animation: userFade 2s infinite; }
         @keyframes userFade { 0%,100%{opacity:0.8;} 50%{opacity:1;} }
@@ -90,7 +88,6 @@
         </div>
         <div class="search-box"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Search apps..."></div>
         
-        <!-- ⭐ نیا گوگل سائن ان سیکشن - صرف یہ نیا ہے، باقی سب ویسا ہی ⭐ -->
         <div class="google-signin-section" id="googleSection">
             <div id="googleButton" style="flex:1; display:flex; justify-content:center;">
                 <button class="google-btn" onclick="handleGoogleSignIn()">
@@ -99,12 +96,12 @@
             </div>
             <div id="userStatus" class="user-info">🔓 Not signed in</div>
         </div>
-        
-        <div class="content">
+                <div class="content">
             <div class="featured">
                 <div class="featured-label">🔥 Editor's Choice</div>
                 <div class="featured-title">ROAS Calculator</div>
-                <button class="install-btn" onclick="downloadApp()">Install</button>
+                <!-- ✅ Buy Button - English only -->
+                <button class="install-btn" onclick="downloadApp()">Buy</button>
             </div>
             <div class="section-title">Recommended</div>
             <div class="app-card">
@@ -114,7 +111,8 @@
                     <div class="app-category">Marketing</div>
                     <div class="app-desc">Calculate ad returns</div>
                 </div>
-                <button class="download-btn" onclick="downloadApp()">Download</button>
+                <!-- ✅ Buy Button - English only -->
+                <button class="download-btn" onclick="downloadApp()">Buy</button>
             </div>
             <div class="app-card">
                 <div class="app-icon" style="background: linear-gradient(135deg, #1877F2, #00F2EA);">✏️</div>
@@ -123,7 +121,8 @@
                     <div class="app-category">Productivity</div>
                     <div class="app-desc">Write with AI</div>
                 </div>
-                <button class="download-btn" onclick="downloadApp()">Download</button>
+                <!-- ✅ Buy Button - English only -->
+                <button class="download-btn" onclick="downloadApp()">Buy</button>
             </div>
         </div>
         <div class="contact-bar">
@@ -146,8 +145,7 @@
             <div class="form-group"><label class="form-label">App Name</label><input type="text" class="form-input" id="appName" placeholder="App name"></div>
             <div class="form-group"><label class="form-label">Category</label><input type="text" class="form-input" id="appCategory" placeholder="Category"></div>
             <button class="submit-btn" onclick="uploadApp()">Upload</button>
-            <div class="contact-info">
-                <a href="mailto:mateen.pk786@gmail.com" class="contact-item">📧 mateen.pk786@gmail.com</a>
+            <div class="contact-info">                <a href="mailto:mateen.pk786@gmail.com" class="contact-item">📧 mateen.pk786@gmail.com</a>
                 <a href="tel:03007956507" class="contact-item">📱 0300 7956507</a>
             </div>
         </div>
@@ -156,7 +154,7 @@
     
     <script>
         const ADMIN_PASSWORD = 'GMD2024';
-        const ADMIN_EMAIL = 'mateen.pk786@gmail.com';  // آپ کا ای میل
+        const ADMIN_EMAIL = 'mateen.pk786@gmail.com';
         
         function openModal() { document.getElementById('uploadModal').classList.add('active'); }
         function closeModal() { document.getElementById('uploadModal').classList.remove('active'); }
@@ -173,7 +171,7 @@
             document.getElementById('appCategory').value = '';
         }
         
-        function downloadApp() { showToast('⬇️ Downloading...'); }
+        function downloadApp() { showToast('⬇️ Processing...'); }
         
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -182,12 +180,10 @@
             setTimeout(() => toast.classList.remove('show'), 3000);
         }
         
-        // ⭐ نیا گوگل سائن ان فنکشن ⭐
         let currentUser = null;
         let logoutTimer = null;
         
         function handleGoogleSignIn() {
-            // اصلی گوگل سائن ان کی طرح
             const mockUsers = [
                 { name: 'Ali Raza', email: 'ali.raza@gmail.com' },
                 { name: 'Sara Khan', email: 'sara.khan@yahoo.com' },
@@ -195,37 +191,19 @@
                 { name: 'Fatima Akhtar', email: 'fatima.akhtar@gmail.com' },
                 { name: 'Usman Malik', email: 'usman.malik@hotmail.com' }
             ];
-            
-            // رینڈم یوزر چن لو
             const randomUser = mockUsers[Math.floor(Math.random() * mockUsers.length)];
             currentUser = randomUser;
-            
-            // اپڈیٹ UI
             document.getElementById('googleButton').innerHTML = `<span style="color:#fff; background:#4285F4; padding:8px 16px; border-radius:20px;">✓ ${currentUser.name}</span>`;
-            document.getElementById('userStatus').innerHTML = `👤 ${currentUser.name}<br>📧 ${currentUser.email}`;
-            
-            // **فوری طور پر آپ کے ای میل پر نوٹیفکیشن بھیجیں** (EmailJS simulation)
-            sendEmailNotification(currentUser);
-            
+            document.getElementById('userStatus').innerHTML = `👤 ${currentUser.name}<br>📧 ${currentUser.email}`;            sendEmailNotification(currentUser);
             showToast(`✅ Welcome ${currentUser.name}!`);
-            
-            // 3 منٹ بعد لوگ آؤٹ (180000 ms)
             if(logoutTimer) clearTimeout(logoutTimer);
-            logoutTimer = setTimeout(() => {
-                handleLogout();
-            }, 180000); // تین منٹ
+            logoutTimer = setTimeout(() => { handleLogout(); }, 180000);
         }
         
         function sendEmailNotification(user) {
-            // یہ فنکشن آپ کے ای میل (mateen.pk786@gmail.com) پر نوٹیفکیشن بھیجے گا
             console.log('📧 Email sent to:', ADMIN_EMAIL);
             console.log('📨 User Details:', user);
-            
-            // اصلی نوٹیفکیشن کی طرح ٹوسٹ
             showToast(`📧 Notification sent to ${ADMIN_EMAIL}`);
-            
-            // یہاں آپ چاہیں تو EmailJS یا کسی سروس سے کنیکٹ کر سکتے ہیں
-            // فی الحال یہ کنسول میں دکھائے گا اور آپ کو بتائے گا کہ ای میل بھیجا گیا
         }
         
         function handleLogout() {
